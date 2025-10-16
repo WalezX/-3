@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    
+    cout << "[+] Введите число: ";
+    cin >> number;
+    
+    if (number < 0) {
+        cout << "[+] Ошибка! Число меньше 0." << endl;
+    }
+    else if (number > 100) {
+        cout << "[+] Ошибка! Число больше 100." << endl;
+    }
+    else {
+        int range_start = (number == 0) ? 0 : ((number - 1) / 10) * 10 + 1;
+        int range_end = (number <= 10) ? 10 : range_start + 9;
+        
+        cout << "[+] Цифра в диапазоне: " << range_start << " - " << range_end << endl;
+    }
+    
+    return 0;
+}
